@@ -3,41 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jelly Bake Shop</title>
+    <title>The Jelly Bake Shop</title>
+    <meta name="description" content="Baked goods and original artwork from The Jelly Bake Shop.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="tiling">
+<body>
     <header>
-        <h1>thejellybakeshop</h1>
-        <nav class="nav">
+        <a class="brand" href="index.html">thejellybakeshop</a>
+        <nav aria-label="Main">
             <ul>
                 <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="art.html">Art</a></li>
                 <li><a href="our-work.html">Our Work</a></li>
                 <li><a href="recipes.html">Recipes</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="order-history.html">Order History</a></li>
+                <li><a href="about.html">About</a></li>
                 <li><a href="order-form.html" class="order-button">Order</a></li>
             </ul>
         </nav>
-    
     </header>
 
-    <div class="video-home">
+    <div class="hero">
         <video autoplay loop muted playsinline>
             <source src="baking.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>
-        <cite><a href="https://www.pexels.com/video/bustling-market-bakery-display-with-fresh-goods-28988753/">pexels</a></cite>
+        <cite><a href="https://www.pexels.com/video/bustling-market-bakery-display-with-fresh-goods-28988753/">Video: Pexels</a></cite>
     </div>
 
     <main>
-        <h2>Come on in!</h2>
-        <p>We are so happy to have you and so excited to share our creations with you. </p>
+        <h1>Come on in!</h1>
+        <p>We are so happy to have you and so excited to share our creations with you.</p>
+        <p class="actions">
+            <a class="button" href="menu.html">See the menu</a>
+            <a class="button" href="art.html">Browse the art</a>
+        </p>
     </main>
 
     <footer>
-        <p><small>&copy;2026 Isaac Workman<br>All rights reserved<br>For usage, <a href="mailto:isaacjworkman@gmail.com">contact</a> site administator</small></p>
-        <cite><a href="https://www.pexels.com/photo/close-up-of-square-tiles-11285337/">pexels (background)</a></cite>
+        <p>&copy;2026 The Jelly Bake Shop. All rights reserved.<br>
+            <a href="order-form.html">Send us a request</a> or find us on <a href="https://www.instagram.com/thejellybakeshop/">Instagram</a></p>
+        <cite><a href="https://www.pexels.com/photo/close-up-of-square-tiles-11285337/">Background: Pexels</a></cite>
     </footer>
 </body>
 </html>

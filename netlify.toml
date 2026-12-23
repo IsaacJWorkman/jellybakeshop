@@ -1,0 +1,28 @@
+# Plain HTML site: no build step, publish this folder as it is.
+[build]
+  publish = "."
+
+# Keep working files off the public site.
+[[redirects]]
+  from = "/TODO.md"
+  to = "/index.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/index.html"
+  status = 302
+  force = true
+
+# Security rules sent with every page.
+# Instagram is the only outside site allowed to run code or show frames here.
+# Instagram's posts also need 'unsafe-inline' styles (styles only, not scripts).
+# If you add another service, such as payments, add its address below.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src https://www.instagram.com; style-src 'self' 'unsafe-inline'; frame-src https://www.instagram.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
