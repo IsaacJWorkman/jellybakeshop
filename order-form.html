@@ -3,65 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order Form</title>
-    <link rel="icon" href="../favicon.ico">
+    <title>Order | The Jelly Bake Shop</title>
+    <meta name="description" content="Request baked goods or artwork from The Jelly Bake Shop.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="tiling">
+<body>
     <header>
-        <h1>thejellybakeshop</h1>
-        <nav class="nav">
+        <a class="brand" href="index.html">thejellybakeshop</a>
+        <nav aria-label="Main">
             <ul>
                 <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="art.html">Art</a></li>
                 <li><a href="our-work.html">Our Work</a></li>
                 <li><a href="recipes.html">Recipes</a></li>
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="order-history.html">Order History</a></li>
+                <li><a href="about.html">About</a></li>
                 <li><a href="order-form.html" class="order-button" aria-current="page">Order</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <form action="#">
-            <fieldset>
-                <legend>YOUR ORDER</legend>
-                <div class="form-row">
-                    <label for="fullName">Full Name: </label>
-                    <input type="text" name="fullName" id="fullName">
-                </div>
-                <div class="form-row">
-                    <label for="phoneInput">Phone: </label>
-                    <input type="tel" name="tel" id="phoneInput">
-                </div>
-                <div class="form-row">
-                    <label for="emailInput">Email: </label>
-                    <input type="email" name="email" id="emailInput">
-                </div>
-                <div class="form-row">
-                    <label for="birthdayInput">Birthday: </label>
-                    <input type="date" name="birthday" id="birthdayInput">
-                </div>
-                <div class="check-row">
-                    <div class="spacer">Address Type: </div>
-                    <label><input type="radio" name="addressType" value="home" checked>Home</label>
-                    <label><input type="radio" name="addressType" value="business">Business</label>
-                </div>
-                <div class="form-row">
-                    <label for="address">Address: </label>
-                    <input type="text" name="address" id="address">
-                </div>
-                <div class="form-row">
-                    <div class="spacer"></div>
-                    <input type="submit" value="Submit Order">
-                </div>
-            </fieldset>
+        <h1>Your Request</h1>
+        <p>Tell us what you'd like and we'll reply to confirm the details and price. Nothing is charged now.</p>
+        <!-- Netlify receives this form. It only works on the Netlify site, not on GitHub Pages or a local copy. -->
+        <form name="order-request" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website">
+            <p hidden><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+
+            <label for="fullName">Full name</label>
+            <input type="text" name="fullName" id="fullName" autocomplete="name" maxlength="100" required>
+
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" autocomplete="email" maxlength="254" required>
+
+            <label for="phone">Phone (optional)</label>
+            <input type="tel" name="phone" id="phone" autocomplete="tel" maxlength="30">
+
+            <label for="interest">Interested in</label>
+            <select name="interest" id="interest" required>
+                <option value="">Choose one</option>
+                <option>Baked goods</option>
+                <option>Artwork</option>
+                <option>Both</option>
+            </select>
+
+            <label for="details">What would you like?</label>
+            <textarea name="details" id="details" rows="5" maxlength="2000" placeholder="Items and quantities, or the name of the piece" required></textarea>
+
+            <label for="neededBy">Needed by (optional)</label>
+            <input type="date" name="neededBy" id="neededBy">
+
+            <label for="allergies">Allergies (optional)</label>
+            <input type="text" name="allergies" id="allergies" maxlength="300">
+
+            <button class="button" type="submit">Send Request</button>
         </form>
     </main>
 
     <footer>
-        <p><small>&copy;2026 Isaac Workman<br>All rights reserved<br>For usage, <a href="mailto:isaacjworkman@gmail.com">contact</a> site administator</small></p>
-        <cite><a href="https://www.pexels.com/photo/close-up-of-square-tiles-11285337/">pexels (background)</a></cite>
+        <p>&copy;2026 The Jelly Bake Shop. All rights reserved.<br>
+            <a href="order-form.html">Send us a request</a> or find us on <a href="https://www.instagram.com/thejellybakeshop/">Instagram</a></p>
+        <cite><a href="https://www.pexels.com/photo/close-up-of-square-tiles-11285337/">Background: Pexels</a></cite>
     </footer>
 </body>
 </html>

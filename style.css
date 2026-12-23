@@ -1,41 +1,121 @@
+/* ---------- Settings: change the look of the whole site here ---------- */
 :root {
-    /*colors*/ 
     --blue-accent: #9cb0af;
     --black: #33231E;
     --white: #FDFAF1;
     --dark-brown: #673F2A;
     --light-brown: #99673D;
     --grey: #BABAA5;
+
+    --font: system-ui, sans-serif;
+    --page-width: 1000px;
+    --gap: 1.5rem;
+    --radius: 6px;
+    --shadow: 0 2px 8px rgb(51 35 30 / 25%);
 }
 
-html {
-    background-color: var(--white);
+/* ---------- Base ---------- */
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
 body {
-    margin: 0;
+    background: var(--white) url(tile.jpg);
+    color: var(--black);
     display: flex;
     flex-direction: column;
+    font-family: var(--font);
+    line-height: 1.6;
+    margin: 0;
     min-height: 100vh;
 }
 
-header {
-    background-color: var(--light-brown);
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
+main {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 2rem auto;
+    padding: clamp(1rem, 4vw, 3rem);
+    text-align: center;
+    width: min(var(--page-width), 94%);
+}
 
-    box-shadow: 0px 3px 3px 1px grey;
+h1, h2, h3 {
+    line-height: 1.2;
 }
 
 h1 {
+    font-size: clamp(2rem, 7vw, 3.25rem);
+    margin: 0 0 1rem;
+}
+
+h2 {
+    font-size: 1.4rem;
+}
+
+h3 {
+    font-size: 1.05rem;
+}
+
+a {
+    color: var(--dark-brown);
+}
+
+:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 2px;
+}
+
+img, video {
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+cite {
+    font-size: 0.85rem;
+}
+
+/* ---------- Header and footer ---------- */
+header, footer {
+    align-items: center;
+    background-color: var(--light-brown);
     color: var(--white);
-    margin: 2rem;
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    justify-content: space-between;
+    padding: 1rem clamp(1rem, 5vw, 4rem);
+}
+
+header {
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+footer {
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
+
+header a, footer a {
+    color: var(--white);
+}
+
+.brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 nav ul {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -43,212 +123,229 @@ nav ul {
 
 nav a {
     border: 2px solid transparent;
-    border-radius: 5px;
-    color: var(--white);
-    padding: .5rem;
+    border-radius: var(--radius);
+    display: block;
+    padding: 0.4rem 0.6rem;
     text-decoration: none;
-    white-space: nowrap;
+}
+
+nav a:hover {
+    text-decoration: underline;
 }
 
 nav a[aria-current="page"] {
-    border-color: var(--black)
+    border-color: currentColor;
 }
 
-.order-button {
+nav a.order-button {
     background-color: var(--blue-accent);
-    border: 2px solid var(--grey);
-    border-radius: 5px;
+    color: var(--black);
 }
 
-.video-home {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    position: relative;
-}
-
-.video-home video {
-    display: block;
-    width: 100%;
-}
-
-.img-box {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    position: relative;
-}
-
-.img-box img {
-    display: block;
-    width: 100%;
-}
-
-.img-box p {
+/* ---------- Shared pieces ---------- */
+.button {
+    background-color: var(--dark-brown);
+    border: 0;
+    border-radius: var(--radius);
     color: var(--white);
-    position: absolute;
-    margin-top: 3rem;
-    margin-left: 3rem;
-    text-shadow: 0 0 4px black;
-    font-size: 3rem;
+    cursor: pointer;
+    display: inline-block;
+    font: inherit;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
 }
 
-.video-home cite {
-    position: absolute;
-    bottom: 0.5rem;
-    right: 1rem;
-    text-shadow: 0 0 4px black;
+.button:hover {
+    background-color: var(--black);
 }
 
-cite a {
-    color: var(--grey);
-}
-
-.embeds {
+.actions {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
     justify-content: center;
-    align-items: flex-start;
+    margin: 2rem 0 0;
 }
 
-.embeds .instagram-media {
-    flex: 1 1 326px;
+.notice {
+    border: 2px dashed var(--light-brown);
+    border-radius: var(--radius);
+    margin: var(--gap) 0;
+    padding: 0.75rem;
 }
 
-main {
-    background-color: var(--white);
-    width: 80%;
-    margin: 0 auto;
-    text-align: center;
+/* A photo or video with words on top */
+.hero, .banner {
+    overflow: hidden;
+    position: relative;
 }
 
-h2 {
-    font-size: 4rem;
+.hero video {
+    height: 60vh;
+    object-fit: cover;
 }
 
-.with-aside {
-    display: flex;
+.banner {
+    border-radius: var(--radius);
 }
 
-aside {
-    margin: 1rem;
-}
-
-table {
-    border-spacing: 0 1rem;
-}
-
-table.orders {
-    width: 100%
-}
-
-caption {
-    background-color: var(--black);
+.banner p {
     color: var(--white);
-    margin: 1rem;
-    font-size: 3rem;
+    font-size: clamp(1.25rem, 4vw, 2.5rem);
+    inset: 8% 6% auto;
+    line-height: 1.2;
+    margin: 0;
+    position: absolute;
+    text-shadow: 0 0 6px black;
 }
 
-tr:nth-child(even) {
-    background-color: var(--grey);
+.hero cite, .banner cite {
+    bottom: 0.5rem;
+    position: absolute;
+    right: 1rem;
+    text-shadow: 0 0 4px black;
 }
 
-td {
+.hero cite a, .banner cite a {
+    color: var(--white);
+}
+
+/* ---------- Menu ---------- */
+table {
+    border-collapse: collapse;
+    text-align: left;
+    width: 100%;
+}
+
+th, td {
+    border-bottom: 1px solid var(--grey);
+    padding: 0.75rem 0.5rem;
     vertical-align: top;
 }
 
-table tr.price-total {
-    background-color: var(--blue-accent);
-    text-align: right;
+th {
+    border-bottom: 2px solid var(--dark-brown);
 }
 
-.tiling {
-    background-image: url(tile.jpg);
-    background-repeat: repeat;
+/* ---------- Art and About ---------- */
+.cards {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-fieldset {
-    border: none;
+.card img, .photo-placeholder {
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    object-fit: cover;
 }
 
-legend {
-    font-size: 3rem;
+.photo-placeholder {
+    background-color: var(--grey);
+    display: grid;
+    place-items: center;
 }
 
-.form-row, .check-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
+.photo-placeholder.portrait {
+    margin: var(--gap) auto;
+    max-width: 260px;
 }
 
-.check-row input {
-    margin-right: 0.25rem;
+/* ---------- Our Work ---------- */
+.posts {
+    align-items: start;
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(auto-fit, minmax(min(326px, 100%), 1fr));
 }
 
-.form-row > label, .spacer{
-    width: 8rem;
-    flex-shrink: 0;
-    text-align: right;
+/* Instagram's script sets its own sizes, so these need !important */
+.posts .instagram-media {
+    margin: 0 !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    width: 100% !important;
 }
 
-footer {
-    border-top: 2px solid #33231E ;
-    background-color: var(--light-brown);
-    color: var(--white);
-    display: flex;
-    justify-content: space-between;
-    margin-top: auto;
-    padding: 1rem;
+/* ---------- Recipes ---------- */
+.recipe {
+    border-top: 2px solid var(--grey);
+    display: grid;
+    gap: 0 2rem;
+    grid-template-columns: 2fr 3fr;
+    padding: 1rem 0;
+    text-align: left;
 }
 
-footer a {
-    color: var(--white);
+.recipe h2 {
+    grid-column: 1 / -1;
 }
 
-footer cite {
-    align-self: center;
+.recipe h3 {
+    margin: 0;
 }
 
-@media ( max-width: 768px ) {
-    header {
+.recipe ul, .recipe ol {
+    margin: 0.5rem 0 1rem;
+    padding-left: 1.25rem;
+}
+
+/* ---------- Order form ---------- */
+form {
+    margin: var(--gap) auto 0;
+    max-width: 32rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+input, select, textarea {
+    background-color: white;
+    border: 1px solid var(--light-brown);
+    border-radius: var(--radius);
+    color: inherit;
+    font: inherit;
+    margin-bottom: 1rem;
+    padding: 0.6rem;
+    width: 100%;
+}
+
+/* ---------- Small screens and motion ---------- */
+@media (max-width: 768px) {
+    header, footer {
         flex-direction: column;
-        padding-bottom: 1rem;
-    }
-}
-
-@media ( max-width: 470px ) {
-    header {
-        flex-direction: column;
-        align-items: stretch;
-        padding-bottom: 0;
-    }
-
-    h1 {
-        margin: 1rem;
+        text-align: center;
     }
 
     nav ul {
-        flex-direction: column;
+        justify-content: center;
     }
 
-    nav li {
-        box-sizing: border-box;
-        border-bottom: 1px solid var(--black);
+    .hero video {
+        height: 40vh;
     }
 
-    nav a {
-        font-size: small;
-        box-sizing: border-box;
-        border-radius: 0;
-        display: block;
-        padding: 5px;
-        width: 100%;
+    .recipe {
+        grid-template-columns: 1fr;
     }
 
-    .order-button {
-        box-sizing: border-box;
-        border-radius: 0;
+    th, td {
+        font-size: 0.85rem;
+        hyphens: auto;
+        overflow-wrap: anywhere;
+        padding: 0.6rem 0.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero {
+        display: none;
     }
 }
