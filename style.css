@@ -200,6 +200,7 @@ nav a.order-button {
 }
 
 .hero cite, .banner cite {
+    color: var(--white);
     bottom: 0.5rem;
     position: absolute;
     right: 1rem;
@@ -317,7 +318,7 @@ input, select, textarea {
     width: 100%;
 }
 
-/* ---------- Small screens and motion ---------- */
+/* ---------- Small screens ---------- */
 @media (max-width: 768px) {
     header, footer {
         flex-direction: column;
@@ -341,11 +342,5 @@ input, select, textarea {
         hyphens: auto;
         overflow-wrap: anywhere;
         padding: 0.6rem 0.25rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .hero {
-        display: none;
     }
 }

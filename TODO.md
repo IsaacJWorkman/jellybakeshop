@@ -29,7 +29,7 @@ To find every placeholder, search the project for `PLACEHOLDER`.
 - [x] Buy jellybakeshop.com (registered through Netlify, expires 2027-12-23)
 - [ ] Check for auto renew on the domain
 - [ ] Agree with the client on who owns the domain account
-- [ ] Get email for the domain. Netlify has none, so use a service such as ImprovMX: https://improvmx.com/guides/netlify
+- [ ] Get email for the domain. Plan: try the Zoho Mail free plan (https://www.zoho.com/mail/custom-domain-email.html), then add its email records in Netlify
 - [ ] Add the new address to the site footer
 
 ## Netlify
@@ -43,4 +43,4 @@ To find every placeholder, search the project for `PLACEHOLDER`.
 
 ## Later
 - [ ] Payment links for artwork (Stripe or Square)
-- [ ] Shrink `baking.mp4` (4.8 MB). Every new visitor downloads it, which uses up the free hosting allowance
+- [x] Replace `baking.mp4` with a smaller version (now 2.2 MB). Phones get a photo instead
