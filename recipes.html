@@ -26,8 +26,12 @@
 
     <main>
         <h1>Make It Yourself</h1>
-        <article class="recipe">
+        <!-- Keep recipes in order, newest first. recipes.js builds the tabs from each data-category:
+             the first three recipes are "New", and a new category name makes a new tab. -->
+        <div class="tabs" id="recipe-tabs"></div>
+        <article class="recipe" data-category="Cookies">
             <h2>Whole Wheat Chocolate Chunk Cookie Skillet (or Pizookie)</h2>
+            <p class="posted">Posted January 2023 &middot; <a href="https://www.instagram.com/p/Cn5zG5VsiqO/">See the photo</a></p>
             <div>
                 <h3>Ingredients</h3>
                 <ul>
@@ -53,8 +57,9 @@
                 </ol>
             </div>
         </article>
-        <article class="recipe">
+        <article class="recipe" data-category="Cookies">
             <h2>Dad’s Triple Chocolate cookies PLUS toffee bits</h2>
+            <p class="posted">Posted October 2022 &middot; <a href="https://www.instagram.com/p/Cj3or-PPlJd/">See the photo</a></p>
             <div>
                 <h3>Ingredients</h3>
                 <ul>
@@ -80,8 +85,9 @@
                 </ol>
             </div>
         </article>
-        <article class="recipe">
+        <article class="recipe" data-category="Cakes">
             <h2>Snickers inspired vanilla cupcakes and salted caramel buttercream filled with caramel and peanuts.</h2>
+            <p class="posted">Posted October 2022 &middot; <a href="https://www.instagram.com/p/CjmTYaUs24k/">See the photo</a></p>
             <div>
                 <h3>Ingredients</h3>
                 <ul>
@@ -101,11 +107,66 @@
                 </ol>
             </div>
         </article>
+        <article class="recipe" data-category="Cookies">
+            <h2>Mexican Chocolate Cookies with Dulce de Leche</h2>
+            <p class="posted">Posted May 2021 &middot; <a href="https://www.instagram.com/p/COgkwyZrhjX/">See the photo</a> &middot; Adapted from <a href="https://thebeachhousekitchen.com/">The Beach House Kitchen</a></p>
+            <div>
+                <h3>Ingredients</h3>
+                <ul>
+                    <li>1 1/2 c flour</li>
+                    <li>1/2 c cocoa powder</li>
+                    <li>1/2 tsp salt</li>
+                    <li>1/2 tsp baking soda</li>
+                    <li>1/2 tsp cinnamon</li>
+                    <li>1/8 tsp cayenne pepper</li>
+                    <li>1 stick butter</li>
+                    <li>1 1/2 c sugar, plus some for rolling</li>
+                    <li>2 eggs</li>
+                    <li>1 1/2 tsp vanilla</li>
+                    <li>Dulce de leche, for filling</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Instructions</h3>
+                <ol>
+                    <li>Roll the dough in sugar.</li>
+                    <li>Bake at 325 for 11-13 mins.</li>
+                    <li>Let cool, then sandwich the cookies with as much dulce de leche as you like.</li>
+                </ol>
+            </div>
+        </article>
+        <article class="recipe" data-category="Cookies">
+            <h2>Monstrous Double Chocolate Chip Cookies</h2>
+            <p class="posted">Posted May 2021 &middot; <a href="https://www.instagram.com/p/COdVj2WLu0C/">See the photo</a></p>
+            <div>
+                <h3>Ingredients</h3>
+                <ul>
+                    <li>1 c cold butter</li>
+                    <li>1 c brown sugar</li>
+                    <li>1/4 c white sugar</li>
+                    <li>2 eggs</li>
+                    <li>1 Tbs vanilla</li>
+                    <li>3 1/2 c flour</li>
+                    <li>1 tsp cornstarch</li>
+                    <li>1 tsp baking soda</li>
+                    <li>1 tsp salt</li>
+                    <li>2 c chocolate chips, any combination</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Instructions</h3>
+                <ol>
+                    <li>Divide the dough into 8 big chunks.</li>
+                    <li>Bake at 410 for 11-13 mins.</li>
+                </ol>
+            </div>
+        </article>
     </main>
     <footer>
         <p>&copy;2026 The Jelly Bake Shop. All rights reserved.<br>
             <a href="order-form.html">Send us a request</a> or find us on <a href="https://www.instagram.com/thejellybakeshop/">Instagram</a></p>
         <cite><a href="https://www.pexels.com/photo/close-up-of-square-tiles-11285337/">Background: Pexels</a></cite>
     </footer>
+    <script src="recipes.js"></script>
 </body>
 </html>

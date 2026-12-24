@@ -36,11 +36,12 @@ To find every placeholder, search the project for `PLACEHOLDER`.
 - [x] Connect the domain
 - [x] Put the `launch-prep` changes on `main` so Netlify publishes them
 - [x] Turn on form detection under Forms, then redeploy: https://docs.netlify.com/manage/forms/setup/
-- [ ] Add an email notification for new requests: https://docs.netlify.com/manage/forms/notifications/
+- [x] Add an email notification for new requests (switch it to the shop address later): https://docs.netlify.com/manage/forms/notifications/
 - [ ] Make the project public: https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/
-- [ ] Send a test request and check that it arrives
+- [x] Send a test request and check that it arrives
+- [ ] Look through every page on a phone, and have the client look it over
 - [ ] Turn off GitHub Pages once the new site works
 
 ## Later
-- [ ] Payment links for artwork (Stripe or Square)
+- [ ] Choose how to take payment (Stripe or Square payment links; nothing is set up yet). Finish the food rules above first
 - [x] Replace `baking.mp4` with a smaller version (now 2.2 MB). Phones get a photo instead

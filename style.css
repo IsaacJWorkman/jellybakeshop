@@ -256,19 +256,15 @@ th {
 }
 
 /* ---------- Our Work ---------- */
-.posts {
-    align-items: start;
-    display: grid;
-    gap: var(--gap);
-    grid-template-columns: repeat(auto-fit, minmax(min(326px, 100%), 1fr));
+.links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-/* Instagram's script sets its own sizes, so these need !important */
-.posts .instagram-media {
-    margin: 0 !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    width: 100% !important;
+.links a {
+    display: inline-block;
+    padding: 0.4rem;
 }
 
 /* ---------- Recipes ---------- */
@@ -281,8 +277,48 @@ th {
     text-align: left;
 }
 
-.recipe h2 {
+.recipe[hidden] {
+    display: none;
+}
+
+.recipe h2, .posted {
     grid-column: 1 / -1;
+}
+
+.recipe h2 {
+    margin: 0.5rem 0 0;
+}
+
+.posted {
+    font-size: 0.9rem;
+    margin: 0.25rem 0 1rem;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: var(--gap);
+}
+
+.tabs button {
+    background: none;
+    border: 2px solid var(--dark-brown);
+    border-radius: 2rem;
+    color: var(--dark-brown);
+    cursor: pointer;
+    font: inherit;
+    padding: 0.4rem 1.1rem;
+}
+
+.tabs button:hover {
+    text-decoration: underline;
+}
+
+.tabs button[aria-pressed="true"] {
+    background-color: var(--dark-brown);
+    color: var(--white);
 }
 
 .recipe h3 {

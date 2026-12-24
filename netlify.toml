@@ -16,13 +16,12 @@
   force = true
 
 # Security rules sent with every page.
-# Instagram is the only outside site allowed to run code or show frames here.
-# Instagram's posts also need 'unsafe-inline' styles (styles only, not scripts).
-# If you add another service, such as payments, add its address below.
+# Only this site's own files may run or load here.
+# If you add an outside service, such as payments, add its address below.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src https://www.instagram.com; style-src 'self' 'unsafe-inline'; frame-src https://www.instagram.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
